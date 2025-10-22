@@ -1,0 +1,28 @@
+// NodeMCU IR obstacle detection -> Serial message
+// IR sensor OUT connected to D1 (GPIO5)
+
+const int irPin = D1;  // IR sensor output pin
+const unsigned long debounceMs = 600; // Delay between detections to avoid spam
+unsigned long lastSent = 0;
+
+void setup() {
+  pinMode(irPin, INPUT);
+  Serial.begin(115200);
+  delay(100);
+  Serial.println("ESP ready (IR on D1)");
+}
+
+void loop() {
+  int state = digitalRead(irPin);
+  unsigned long now = millis();
+
+  // Most IR obstacle sensors output LOW when object is detected
+  bool obstacle = (state == LOW);
+
+  if (obstacle && (now - lastSent > debounceMs)) {
+    Serial.println("OBSTACLE");  // Send message to PC
+    lastSent = now;
+  }
+
+  delay(30);
+}

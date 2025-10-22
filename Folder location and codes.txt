@@ -1,0 +1,9 @@
+
+python -m pip install pyserial
+python -m pip install pyautogui
+python -m pip install pynput
+
+cd "C:\Users\Imam Hasan\Desktop\Screen Minimize"
+
+
+python esp_minimize.py
